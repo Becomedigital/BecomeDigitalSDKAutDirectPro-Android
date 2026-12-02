@@ -1,5 +1,20 @@
 # Historial de cambios
 
+## 3.5.2-rc.3 — 2026-12-02
+
+### Novedades
+
+- La revisión permite abrir las imágenes del documento en pantalla completa y ampliarlas.
+
+### Cambios
+
+- Las imágenes completas conservan sus dimensiones de captura y se codifican en JPEG de calidad máxima.
+- La captura automática solicita 2160p en dispositivos compatibles.
+
+### Correcciones
+
+- Los colores personalizados de ocho dígitos conservan el tono y la transparencia configurados para el contrato.
+
 ## 3.5.1 — 2026-11-09
 
 ### Novedades

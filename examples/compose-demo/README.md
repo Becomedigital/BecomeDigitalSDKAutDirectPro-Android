@@ -4,7 +4,7 @@ Este proyecto muestra cómo iniciar una verificación de identidad de Become des
 
 ## Usar la versión oficial
 
-El proyecto conserva la integración por archivos incluida en esta distribución. Para probar la entrega Maven, aplica la [guía de migración](../../MIGRACION.md) y usa `ai.becomedigital:identity-verification-aut-direct-pro:<latest-version>` y reemplaza `<latest-version>` por el número exacto de la [última versión estable](https://github.com/Becomedigital/BecomeDigitalSDKAutDirectPro-Android/releases/latest). El POM resuelve las dependencias; conserva el desazucarado y las dependencias que tu aplicación use directamente.
+El proyecto usa `ai.becomedigital:identity-verification-aut-direct-pro:3.5.2-rc.2` desde Maven Central. Para probar otra [versión publicada](https://github.com/Becomedigital/BecomeDigitalSDKAutDirectPro-Android/releases), fija su número exacto en `app/build.gradle`. Conserva el desazucarado y las dependencias que tu aplicación use directamente.
 
 ## Preparar la aplicación
 
@@ -13,7 +13,7 @@ El proyecto conserva la integración por archivos incluida en esta distribución
 3. Agrega la licencia emitida para ese identificador como `app/src/main/assets/com.become.mb.key`. Cada identificador de aplicación requiere su propia licencia.
 4. Abre esta carpeta en Android Studio y genera la aplicación. En un dispositivo físico, ingresa el JWT de creación (`verification:create`), el de consulta (`verification:get`) y el identificador del usuario; luego inicia el onboarding. Entrega el JWT sin el prefijo `Bearer `. Consulta la [guía de autenticación](../../docs/AUTENTICACION.md).
 
-El ejemplo utiliza el archivo `becomedigitalsdk.aar` y los dos AAR de Capture Core/UX **1.4.1** incluidos en este repositorio. Mantén estos archivos actualizados en conjunto. Incluye los ajustes de AppCompat **1.7.1** necesarios para esta entrega.
+El POM de la SDK resuelve las dependencias de captura. El ejemplo incluye AppCompat **1.7.1**. Consulta la [guía de instalación](../../INSTALACION.md).
 
 El proyecto puede compilar sin configuración local ni licencia; para completar una verificación necesita los valores válidos de tu integración. Si falta alguno, muestra un mensaje antes de solicitar la cámara. No incluyas tokens ni archivos de licencia al compartir el proyecto.
 

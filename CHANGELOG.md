@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 3.5.2-rc.7 — 2026-12-08
+
+### Correcciones
+
+- La guía previa a la captura se reproduce con el visor nativo de Android. Si la animación no carga, se muestra una imagen con la indicación para evitar reflejos.
+
 ## 3.5.1 — 2026-11-09
 
 ### Novedades

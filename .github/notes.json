@@ -1,12 +1,8 @@
 {
-  "agregado": [
-    "Instalación por versión exacta mediante el gestor de paquetes de la plataforma, con resolución automática de dependencias."
-  ],
-  "cambiado": [
-    "La revisión del documento muestra una cara a la vez y permite alternar entre las imágenes conservando sus proporciones."
-  ],
+  "agregado": [],
+  "cambiado": [],
   "corregido": [
-    "Solicita repetir la captura automática cuando falta la imagen necesaria para revisar el documento."
+    "La guía previa a la captura se reproduce con el visor nativo de Android. Si la animación no carga, se muestra una imagen con la indicación para evitar reflejos."
   ],
   "retirado": []
 }

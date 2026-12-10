@@ -1,16 +1,16 @@
 {
-  "version": "3.5.2-rc.7",
-  "date": "2026-12-08",
+  "version": "3.5.2-rc.8",
+  "date": "2026-12-10",
   "candidate": "",
   "functional_validation": false,
   "inputs": {
     "becomedigitalsdk.aar": "b701904b52b1b9a869f121021376bba5f4a0266185f3844ea355555566f6857c",
     "libs/capture-core-1.4.1.aar": "fd4d1f213f8dc88cb38a7156d547c3cd8c03a849cb85b724434037fd72940c0b",
     "libs/capture-ux-1.4.1.aar": "701f2181558ecec74c1391c1e9b8cd97f98a24bf7b2de2a60aaf788e10c1f08b",
-    "integration_sha256": "36da3d02d3d4f97049a394c87ed287e6ec25e01ced9acb622e375f7187170259"
+    "integration_sha256": "b26a9171066da0eb624dd5bad2332b2ed7c9dc95b47883fe23edff6d81fc29b6"
   },
   "payload_sha256": [
     "6cb94436066248feefc6b89d17980c2b9b61318cc6a1241a2d512e10fc09c0d3"
   ],
-  "notes_sha256": "25ed2c9b01298fe998c746edb166712420d6df20078b652537d2eb71ffcd247a"
+  "notes_sha256": "b0ed76568de2a5dd8ca50e763138aef1e747b740f481df3471bc612f382911e6"
 }

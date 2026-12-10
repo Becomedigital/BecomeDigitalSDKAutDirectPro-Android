@@ -1,16 +1,16 @@
 {
-  "version": "3.5.1",
-  "date": "2026-11-09",
-  "candidate": "3.5.1-rc.1",
-  "functional_validation": true,
+  "version": "3.5.2-rc.8",
+  "date": "2026-12-10",
+  "candidate": "",
+  "functional_validation": false,
   "inputs": {
-    "becomedigitalsdk.aar": "8f8a9060d4a1acd9d8b3cade9242ac7d498b00d136c0a99e7cea2c78d33cd701",
+    "becomedigitalsdk.aar": "b701904b52b1b9a869f121021376bba5f4a0266185f3844ea355555566f6857c",
     "libs/capture-core-1.4.1.aar": "fd4d1f213f8dc88cb38a7156d547c3cd8c03a849cb85b724434037fd72940c0b",
     "libs/capture-ux-1.4.1.aar": "701f2181558ecec74c1391c1e9b8cd97f98a24bf7b2de2a60aaf788e10c1f08b",
-    "integration_sha256": "ead75eed2f5cf35fdfa3682986c839a30f57698c2f1b76306053f0069e13cadd"
+    "integration_sha256": "b26a9171066da0eb624dd5bad2332b2ed7c9dc95b47883fe23edff6d81fc29b6"
   },
   "payload_sha256": [
-    "46e265a3d6bcce89a104f25afc3c1b777e614bcf036ba2e91eda0ebb9049d4dd"
+    "6cb94436066248feefc6b89d17980c2b9b61318cc6a1241a2d512e10fc09c0d3"
   ],
-  "notes_sha256": "f508d1577743384b43dd81f7f3144847e56644450ed31ce4432f5801b5e7df20"
+  "notes_sha256": "b0ed76568de2a5dd8ca50e763138aef1e747b740f481df3471bc612f382911e6"
 }

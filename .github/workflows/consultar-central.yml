@@ -1,0 +1,106 @@
+name: Consultar el estado de un envío a Maven Central
+on:
+  workflow_dispatch:
+    inputs:
+      ejecucion:
+        description: Identificador de la ejecución de publicación
+        required: true
+        type: string
+      intento:
+        description: Número de intento que generó el envío
+        required: true
+        type: string
+
+permissions:
+  actions: read
+
+jobs:
+  origen:
+    name: Verificar el origen del envío
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    outputs:
+      envio: ${{ steps.comprobar.outputs.envio }}
+    steps:
+      - name: Recuperar el identificador de la publicación de este repositorio
+        id: comprobar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EJECUCION: ${{ inputs.ejecucion }}
+          INTENTO: ${{ inputs.intento }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$EJECUCION" =~ ^[1-9][0-9]{0,19}$ && "$INTENTO" =~ ^[1-9][0-9]{0,5}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$EJECUCION/attempts/$INTENTO" |
+            jq -e --arg repo "$GITHUB_REPOSITORY" '
+              .repository.full_name == $repo and .head_repository.full_name == $repo and
+              .path == ".github/workflows/publicar.yml" and
+              .event == "workflow_dispatch" and .head_branch == "main"
+            ' >/dev/null
+          carpeta=$(mktemp -d "$RUNNER_TEMP/central.XXXXXXXX")
+          gh run download "$EJECUCION" --repo "$GITHUB_REPOSITORY" \
+            --name "despliegue-central-$EJECUCION-$INTENTO" --dir "$carpeta"
+          archivo="$carpeta/central-deployment.json"
+          [[ -f "$archivo" && ! -L "$archivo" ]]
+          python3 -I - "$archivo" <<'PY'
+          import json, os, sys, uuid
+          with open(sys.argv[1], encoding="utf-8") as archivo:
+              valor = json.load(archivo)["deployment_id"]
+          if str(uuid.UUID(valor)) != valor:
+              raise SystemExit("Identificador de envío no válido.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as salida:
+              salida.write(f"envio={valor}\n")
+          PY
+
+  estado:
+    name: Consultar el estado sin modificar el envío
+    needs: origen
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions: {}
+    environment: maven-central
+    steps:
+      - name: Consultar solo el estado en Sonatype
+        env:
+          ENVIO: ${{ needs.origen.outputs.envio }}
+          USUARIO: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          CLAVE: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import base64, json, os, re, urllib.error, urllib.request, uuid
+
+          class SinRedireccion(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          envio = str(uuid.UUID(os.environ["ENVIO"]))
+          usuario, clave = os.environ["USUARIO"], os.environ["CLAVE"]
+          if not usuario or not clave:
+              raise SystemExit("Falta la configuración del entorno.")
+          token = base64.b64encode(f"{usuario}:{clave}".encode()).decode()
+          consulta = urllib.request.Request(
+              "https://central.sonatype.com/api/v1/publisher/status?id=" + envio,
+              method="POST", data=b"",
+              headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
+          )
+          try:
+              with urllib.request.build_opener(SinRedireccion()).open(consulta, timeout=40) as respuesta:
+                  datos = json.load(respuesta)
+          except urllib.error.HTTPError as exc:
+              raise SystemExit(f"Consulta de estado rechazada con HTTP {exc.code}.") from None
+          except (OSError, ValueError):
+              raise SystemExit("No se pudo leer la respuesta de Sonatype.") from None
+          estado = datos.get("deploymentState")
+          if datos.get("deploymentId") != envio or estado not in {
+              "PENDING", "VALIDATING", "VALIDATED", "PUBLISHING", "PUBLISHED", "FAILED"
+          }:
+              raise SystemExit("La respuesta no identifica el envío o su estado.")
+          print(f"Estado del envío {envio} = {estado}")
+          for paquete in datos.get("purls") or []:
+              if re.fullmatch(r"pkg:maven/ai\.becomedigital/[A-Za-z0-9.-]+@[A-Za-z0-9.-]+", paquete):
+                  print(paquete)
+          PY

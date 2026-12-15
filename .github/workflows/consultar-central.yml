@@ -103,4 +103,37 @@ jobs:
           for paquete in datos.get("purls") or []:
               if re.fullmatch(r"pkg:maven/ai\.becomedigital/[A-Za-z0-9.-]+@[A-Za-z0-9.-]+", paquete):
                   print(paquete)
+          if estado == "FAILED":
+              # Solo se imprimen categorías fijas. El texto externo puede contener datos privados.
+              causas = {
+                  "clave pública no encontrada": r"no public key|public key .*not found|missing public key|unable to find .*key|could not find .*key",
+                  "firma PGP": r"signature|signing|pgp|gpg|signed|\.asc\b",
+                  "vencimiento": r"expir|revok",
+                  "checksum": r"checksum|sha-?1|sha-?256|md5",
+                  "versión duplicada": r"already (?:exists|published|deployed|been published)|duplicate|overwrite|cannot be updated|previously published",
+                  "formato de versión": r"invalid version|version format|snapshot",
+                  "espacio de nombres": r"namespace|groupid|group id",
+                  "autorización": r"permission|unauthori|forbidden|not allowed|not authorized|denied|not permitted",
+                  "cuenta u organización": r"account|organization|publisher|ownership",
+                  "metadatos del POM": r"\bpom\b|metadata|project model",
+                  "licencia": r"licen[cs]e",
+                  "URL del proyecto": r"\burl\b|scm",
+                  "desarrollador": r"developer",
+                  "javadoc": r"javadoc",
+                  "fuentes": r"sources?|source jar",
+                  "estructura del paquete": r"packaging|invalid path|archive|bundle|zip file|invalid file|classifier",
+                  "paquete incompleto": r"missing|required|not found|not provided",
+                  "política o restricción": r"policy|blocked|restricted|prohibited|suspend|verification required|compliance",
+                  "límite de uso": r"quota|rate limit|too many|exceeded|usage limit|maximum|size limit",
+                  "servicio de publicación": r"internal|server error|unavailable|timeout|timed out|temporar|retry|try again|unexpected|contact support|processing error",
+              }
+              errores = datos.get("errors")
+              if not errores:
+                  print("Diagnóstico: Sonatype no devolvió detalles del fallo.")
+              else:
+                  grupos = errores.values() if isinstance(errores, dict) else [errores]
+                  for grupo in grupos:
+                      texto = json.dumps(grupo, ensure_ascii=False).lower()
+                      indicios = [nombre for nombre, patron in causas.items() if re.search(patron, texto)]
+                      print("Diagnóstico: " + (", ".join(indicios) or "revisar el detalle en el portal"))
           PY

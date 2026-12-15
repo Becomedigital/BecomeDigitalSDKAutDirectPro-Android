@@ -1,12 +1,11 @@
 {
   "agregado": [
-    "Instalación por versión exacta mediante el gestor de paquetes de la plataforma, con resolución automática de dependencias."
+    "La aplicación puede indicar el país y el tipo de documento al iniciar la verificación. Cada selector se omite cuando hay una sola opción válida y están completos los datos requeridos.",
+    "El pie de pantalla muestra la versión instalada junto a Powered by Become Digital."
   ],
   "cambiado": [
-    "La revisión del documento muestra una cara a la vez y permite alternar entre las imágenes conservando sus proporciones."
+    "Se amplían las opciones para personalizar los textos, los colores y los botones del flujo de verificación."
   ],
-  "corregido": [
-    "Solicita repetir la captura automática cuando falta la imagen necesaria para revisar el documento."
-  ],
+  "corregido": [],
   "retirado": []
 }

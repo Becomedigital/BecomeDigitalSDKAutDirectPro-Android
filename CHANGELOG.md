@@ -1,5 +1,16 @@
 # Historial de cambios
 
+## 3.5.2-rc.9 — 2026-12-15
+
+### Novedades
+
+- La aplicación puede indicar el país y el tipo de documento al iniciar la verificación. Cada selector se omite cuando hay una sola opción válida y están completos los datos requeridos.
+- El pie de pantalla muestra la versión instalada junto a Powered by Become Digital.
+
+### Cambios
+
+- Se amplían las opciones para personalizar los textos, los colores y los botones del flujo de verificación.
+
 ## 3.5.1 — 2026-11-09
 
 ### Novedades
